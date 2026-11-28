@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Projects | Mudasir Khan Admin</title><link rel="stylesheet" href="assets/admin.css"></head>
+<body class="dashboard-page" style="visibility:hidden">
+  <aside class="sidebar">
+    <a class="brand" href="../index.html"><span class="brand-logo admin-brand-logo" aria-hidden="true"><img src="../images/mudasir-logo.png" alt=""></span><span>MUDASIR KHAN <small>ADMIN PANEL</small></span></a>
+    <div class="side-label">WORKSPACE</div><a class="side-link active" href="dashboard.html"><span>▦</span> Projects</a>
+    <div class="sidebar-bottom"><div class="admin-avatar">MK</div><div class="admin-meta"><strong>Portfolio Admin</strong><small>Administrator</small></div><button id="logoutBtn" class="logout-btn" title="Log out">↗</button></div>
+  </aside>
+  <main class="main-content">
+    <header class="topbar"><div><div class="eyebrow">WORKSPACE / PROJECTS</div><h1>Projects</h1></div><div class="topbar-right"><span class="status-dot"></span><span id="dbStatus">Connecting…</span></div></header>
+    <section class="welcome-row"><div><h2>Your creative work, in one place.</h2><p class="muted">Add, edit and organize the videos displayed on your portfolio.</p></div><div class="admin-buttons"><button class="secondary-btn" id="addCategoryBtn">＋ Add category</button><button class="primary-btn" id="addProjectBtn">＋ Add project</button></div></section>
+    <section class="stats-grid"><article class="stat-card"><span class="stat-icon">▦</span><p>Total projects</p><strong id="totalCount">00</strong><small>In your portfolio list</small></article><article class="stat-card"><span class="stat-icon">▶</span><p>YouTube videos</p><strong id="videoCount">00</strong><small>Video links added</small></article><article class="stat-card"><span class="stat-icon">✦</span><p>Categories</p><strong id="categoryCount">00</strong><small>Different project types</small></article></section>
+    <section class="projects-panel category-panel"><div class="panel-heading"><div><h2>Categories</h2><p class="muted">Manage the categories available for project selection and public filters.</p></div></div><div id="categoryList" class="category-list" aria-live="polite">Loading categories…</div><p id="categoryStatus" class="form-error" role="status"></p></section><section class="projects-panel"><div class="panel-heading"><div><h2>All projects</h2><p class="muted">Manage the videos shown on your customer website.</p></div><div class="search-wrap"><span>⌕</span><input id="searchInput" type="search" placeholder="Search projects..."></div></div>
+      <div class="table-scroll"><table><thead><tr><th>PROJECT</th><th>CATEGORY</th><th>VIDEO LINK</th><th>DESCRIPTION</th><th class="actions-head">ACTIONS</th></tr></thead><tbody id="projectRows"></tbody></table></div>
+      <div class="empty-state" id="emptyState" hidden><div>▦</div><h3>No projects found</h3><p>Try another search or add your first project.</p></div>
+      <div class="panel-footer"><span id="showingText">Loading projects…</span><span>Changes are saved in Cloud Firestore</span></div>
+    </section>
+    
+  </main>
+  <div class="modal-backdrop" id="projectModal" hidden><section class="project-modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle"><div class="modal-header"><div><div class="eyebrow">PROJECT DETAILS</div><h2 id="modalTitle">Add new project</h2></div><button class="close-btn" id="closeModal" aria-label="Close">×</button></div>
+    <form id="projectForm"><input type="hidden" id="projectId"><label for="projectName">Project name <span>*</span></label><input id="projectName" maxlength="90" placeholder="e.g. AI Product Advertisement" required>
+      <label for="projectCategory">Category <span>*</span></label><select id="projectCategory" required><option value="">Select category</option></select>
+      <label for="projectLink">YouTube video link <span>*</span></label><input id="projectLink" type="url" placeholder="https://www.youtube.com/watch?v=..." required>
+      <label for="projectDescription">Description <small>(optional)</small></label><textarea id="projectDescription" rows="3" maxlength="400" placeholder="A short description about this project..."></textarea>
+      <p class="form-error" id="projectError" role="alert"></p><div class="modal-actions"><button type="button" class="secondary-btn" id="cancelModal">Cancel</button><button type="submit" class="primary-btn">Save project</button></div>
+    </form>
+  </section></div>
+  <div class="modal-backdrop" id="categoryModal" hidden><section class="project-modal" role="dialog" aria-modal="true" aria-labelledby="categoryTitle"><div class="modal-header"><h2 id="categoryTitle">Add category</h2><button type="button" class="close-btn" id="closeCategory" aria-label="Close">×</button></div><form id="categoryForm"><label for="categoryName">Category name</label><input id="categoryName" maxlength="50" required placeholder="e.g. Cinematic Videos"><p id="categoryError" class="form-error" role="alert"></p><div class="modal-actions"><button type="button" class="secondary-btn" id="cancelCategory">Cancel</button><button type="submit" class="primary-btn">Save category</button></div></form></section></div>
+  <script type="module" src="assets/dashboard.js"></script>
+</body></html>
